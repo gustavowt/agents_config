@@ -32,7 +32,7 @@
       "model": "ollama/deepseek-v4.1-flash:1214-cloud"
     },
     "orchestrator": {
-      "model": "ollama/glm-5.3-flash:cloud"
+      "model": "ollama/deepseek-v4.1-flash:1214-cloud"
     },
     "principal": {
       "model": "ollama/kimi-k3.1-pro:cloud"
