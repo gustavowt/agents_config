@@ -23,13 +23,13 @@
       "model": "ollama/glm-5.3-flash:cloud"
     },
     "frontend-vue": {
-      "model": "ollama/deepseek-v4.1-flash:1017-cloud"
+      "model": "ollama/deepseek-v4.1-flash:1214-cloud"
     },
     "infra-platform": {
       "model": "ollama/kimi-k3.1-pro:cloud"
     },
     "janitor": {
-      "model": "ollama/deepseek-v4.1-flash:1017-cloud"
+      "model": "ollama/deepseek-v4.1-flash:1214-cloud"
     },
     "orchestrator": {
       "model": "ollama/glm-5.3-flash:cloud"
@@ -41,7 +41,7 @@
       "model": "ollama/glm-5.3-flash:cloud"
     },
     "rails-backend": {
-      "model": "ollama/deepseek-v4.1-flash:1017-cloud"
+      "model": "ollama/deepseek-v4.1-flash:1214-cloud"
     },
     "rails-backend-watchmaker": {
       "model": "ollama/glm-5.3-flash:cloud"
@@ -53,7 +53,7 @@
       "model": "ollama/mistral-large-4:cloud"
     },
     "sprinter": {
-      "model": "ollama/deepseek-v4.1-flash:1017-cloud"
+      "model": "ollama/deepseek-v4.1-flash:1214-cloud"
     },
     "watchmaker": {
       "model": "ollama/glm-5.3-flash:cloud"
@@ -96,8 +96,8 @@
         "glm-5.3-flash:cloud": {
           "name": "glm-5.3-flash"
         },
-        "deepseek-v4.1-flash:1017-cloud": {
-          "name": "deepseek-v4-flash"
+        "deepseek-v4.1-flash:1214-cloud": {
+          "name": "deepseek-v4.1-flash"
         },
         "mistral-large-4:cloud": {
           "name": "mistral-large-4"

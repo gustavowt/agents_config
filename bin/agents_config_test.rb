@@ -960,7 +960,7 @@ class AgentsConfigTest < Minitest::Test
   def test_opencode_model_id_translation
     hosts = { "vectra-server" => { "provider" => "ollama-cloud", "strip_cloud_marker" => true } }
     # Ticket-pinned examples from opencode.json, resolved for a mapped host.
-    assert_equal "ollama-cloud/deepseek-v4.1-flash:1017", opencode_model_id("ollama/deepseek-v4.1-flash:1017-cloud", nil, hosts: hosts, hostname: "vectra-server")
+    assert_equal "ollama-cloud/deepseek-v4.1-flash:1214", opencode_model_id("ollama/deepseek-v4.1-flash:1214-cloud", nil, hosts: hosts, hostname: "vectra-server")
     assert_equal "ollama-cloud/glm-5.3-flash", opencode_model_id("ollama/glm-5.3-flash:cloud", nil, hosts: hosts, hostname: "vectra-server")
     assert_equal "ollama-cloud/glm-5.3", opencode_model_id("ollama/glm-5.3:cloud", nil, hosts: hosts, hostname: "vectra-server")
     assert_equal "ollama-cloud/kimi-k3.1-pro", opencode_model_id("ollama/kimi-k3.1-pro:cloud", nil, hosts: hosts, hostname: "vectra-server")
@@ -969,20 +969,20 @@ class AgentsConfigTest < Minitest::Test
     assert_equal "ollama-cloud/qwen3:32b", opencode_model_id("ollama/qwen3:32b", nil, hosts: hosts, hostname: "vectra-server")
 
     # Fail-fast on malformed input, regardless of host config.
-    assert_raises(ArgumentError, "missing provider prefix must raise") { opencode_model_id("deepseek-v4.1-flash:1017-cloud") }
+    assert_raises(ArgumentError, "missing provider prefix must raise") { opencode_model_id("deepseek-v4.1-flash:1214-cloud") }
     assert_raises(ArgumentError, "empty id must raise") { opencode_model_id("ollama/") }
     assert_raises(ArgumentError, "empty input must raise") { opencode_model_id("") }
   end
 
   def test_opencode_model_id_passthrough_for_hosts_without_entries
-    cloud = "ollama/deepseek-v4.1-flash:1017-cloud"
+    cloud = "ollama/deepseek-v4.1-flash:1214-cloud"
     # Hostname absent from a provided map: canonical id byte-identical, marker kept.
     assert_equal cloud, opencode_model_id(cloud, nil, hosts: {}, hostname: "some-mac")
     # Hostname absent from the real committed hosts.json: same passthrough.
     assert_equal cloud, opencode_model_id(cloud, nil, hostname: "no-such-host-in-the-map")
     # A mapped host without strip flag keeps the marker but swaps the provider.
     hosts = { "other-server" => { "provider" => "ollama-cloud" } }
-    assert_equal "ollama-cloud/deepseek-v4.1-flash:1017-cloud", opencode_model_id(cloud, nil, hosts: hosts, hostname: "other-server")
+    assert_equal "ollama-cloud/deepseek-v4.1-flash:1214-cloud", opencode_model_id(cloud, nil, hosts: hosts, hostname: "other-server")
   end
 
   def test_load_hosts_config_failsafe_on_missing_or_invalid_file
